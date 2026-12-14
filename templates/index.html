@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Quick Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Quick Notes home"><span class="brand-mark">✳</span> quicknotes</a>
+      <span class="saved-label"><span class="status-dot"></span> Saved locally</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR SPACE, YOUR THOUGHTS</p>
+      <h1>Make room for<br><span>good ideas.</span></h1>
+      <p class="subtitle">A little place to collect the things you don't want to forget.</p>
+    </section>
+
+    <section class="composer" aria-label="Create a note">
+      <label for="noteInput">New note</label>
+      <textarea id="noteInput" rows="4" maxlength="2000" placeholder="What's on your mind? Write it down..."></textarea>
+      <div class="composer-footer">
+        <span class="hint">A thought, a task, a tiny reminder.</span>
+        <button id="saveButton" type="button"><span>Save note</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="notes-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h2>Recent notes <span id="noteCount">0</span></h2></div>
+        <span class="sort-label">Newest first ↓</span>
+      </div>
+      <div id="notesList" class="notes-grid" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state"><span class="empty-icon">✎</span><h3>Your page is a blank canvas.</h3><p>Save your first note and it will show up here.</p></div>
+    </section>
+    <footer>Made for the ideas worth keeping <span>✦</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
